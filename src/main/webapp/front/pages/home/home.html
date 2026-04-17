@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="utf-8">
+    <title>首页</title>
+    <meta name="description" content=""/>
+    <meta name="keywords" content=""/>
+    <meta name="author" content="order by mobanxiu.cn"/>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="../../layui/css/layui.css">
+    <link rel="stylesheet" href="../../xznstatic/css/common.css"/>
+    <link rel="stylesheet" href="../../xznstatic/css/style.css"/>
+    <link rel="stylesheet" href="../../xznstatic/css/swiper.min.css"/>
+    <script src="../../xznstatic/js/jquery-1.11.3.min.js"></script>
+    <script src="../../xznstatic/js/jquery.SuperSlide.2.1.1.js"></script>
+    <link rel="stylesheet" href="../../xznstatic/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../css/theme.css"/>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --text-light: #7f8c8d;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 轮播图样式 */
+        .banner {
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .layui-carousel {
+            border-radius: 8px;
+        }
+
+        #test1 .layui-carousel-ind li {
+            width: 20px;
+            height: 10px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        #test1 .layui-carousel-ind li.layui-this {
+            width: 30px;
+            background-color: var(--primary-color);
+        }
+
+        /* 内容区域样式 */
+        .content-section {
+            margin-bottom: 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .content-section:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title span {
+            margin-right: 10px;
+        }
+
+        /* 咨询师展示区域 */
+        .gallery-demo {
+            position: relative;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .gallery-demo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-demo img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .p-mask {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px;
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* 公告展示区域 */
+        .new7-list-item {
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .new7-list-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .new7-list-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .new7-list-item-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin: 10px 0;
+        }
+
+        .new7-list-item-time {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .new7-list-item-descript {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .new7-list-item-identification {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        .new7-list-item-icon {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* 查看更多按钮 */
+        .view-more-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .view-more-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .new7-list-item {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .gallery-demo {
+                margin-bottom: 15px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="banner">
+        <div class="layui-carousel" id="test1">
+            <div carousel-item>
+                <div v-for="(item,index) in swiperList" :key="index">
+                    <img style="width: 100%;height: 100%;object-fit:cover;" :src="item.img"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="content">
+        <!-- 咨询师展示 -->
+        <div class="content-section">
+            <div class="section-title">
+                <span></span>
+                <span>医生展示</span>
+            </div>
+
+            <section style="margin: 10px">
+                <div class="row">
+                    <div v-for="(item,index) in zixunshiList" class="col-md-3">
+                        <div class="gallery-demo" @click="jumpCheck('../zixunshi/detail.html?id='+item.id , item.aaaaaaaaaa == null?'':item.aaaaaaaaaa , item.shangxiaTypes == null?'':item.shangxiaTypes)">
+                            <img :src="item.zixunshiPhoto?item.zixunshiPhoto.split(',')[0]:''"/>
+                            <h4 class="p-mask">{{item.zixunshiName}}
+                                <span v-if="item.zixunshiNewMoney"> - ￥{{item.zixunshiNewMoney}}</span>
+                                <span v-else-if="item.zixunshiTypes"> - {{item.zixunshiValue}}</span>
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div style="text-align: center;">
+                <button @click="jump('../zixunshi/list.html')" class="view-more-btn">
+                    查看更多
+                    <i class="layui-icon layui-icon-next"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 公告展示 -->
+        <div class="content-section">
+            <div class="section-title">
+                <span>公告展示</span>
+            </div>
+
+            <div v-if="gonggaoList.length" class="new-list-7" style="display: flex; flex-wrap: wrap;">
+                <div v-for="(item,index) in gonggaoList" v-if="index<4" :key="index" @click="jump('../gonggao/detail.html?id='+item.id)" class="new7-list-item" style="width: 23%; margin: 1%;">
+                    <img :src="item.gonggaoPhoto">
+                    <div class="new7-list-item-title">{{ item.gonggaoName }}</div>
+                    <div class="new7-list-item-time">{{ item.insertTime}}</div>
+                    <div v-if="item.gonggaoContent.length>10">
+                        <div class="new7-list-item-descript">{{ item.gonggaoContent.substring(0,10)}}...</div>
+                    </div>
+                    <div v-else>
+                        <div class="new7-list-item-descript">{{ item.gonggaoContent }}</div>
+                    </div>
+                    <div class="new7-list-item-info">
+                        <div class="new7-list-item-identification">公告</div>
+                        <div class="new7-list-item-icon">→</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button @click="jump('../gonggao/list.html')" class="view-more-btn">
+                    查看更多
+                    <i class="layui-icon layui-icon-next"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="../../xznstatic/js/bootstrap.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="../../layui/layui.js"></script>
+<script src="../../js/vue.js"></script>
+<!-- 引入element组件库 -->
+<script src="../../xznstatic/js/element.min.js"></script>
+<!-- 引入element样式 -->
+<link rel="stylesheet" href="../../xznstatic/css/element.min.css">
+<script src="../../xznstatic/js/swiper.min.js"></script>
+<script src="../../js/config.js"></script>
+<script src="../../modules/config.js"></script>
+<script src="../../js/utils.js"></script>
+<script type="text/javascript">
+    var vue = new Vue({
+        el: '#app',
+        data: {
+            swiperList: [],
+            // dianyingRecommend: [],
+            zixunshiList: [],
+            gonggaoList: [],
+        },
+        filters: {
+            newsDesc: function (val) {
+                if (val) {
+                    val = val.replace(/<[^<>]+>/g, '').replace(/undefined/g, '');
+                    if (val.length > 60) {
+                        val = val.substring(0, 60);
+                    }
+
+                    return val;
+                }
+                return '';
+            }
+        },
+        methods: {
+            jump(url) {
+                jump(url)
+            }
+            ,jumpCheck(url,check1,check2) {
+                if(check1 == "2" || check1 == 2){//级联表的逻辑删除字段[1:未删除 2:已删除]
+                    layui.layer.msg("已经被删除", {
+                        time: 2000,
+                        icon: 2
+                    });
+                    return false;
+                }
+                if(check2 == "2"  || check2 == 2){//是否下架[1:上架 2:下架]
+                    layui.layer.msg("已经下架", {
+                        time: 2000,
+                        icon: 2
+                    });
+                    return false;
+                }
+                this.jump(url);
+            }
+        }
+    });
+
+    layui.use(['layer', 'form', 'element', 'carousel', 'http', 'jquery'], function () {
+        var layer = layui.layer;
+        var element = layui.element;
+        var form = layui.form;
+        var carousel = layui.carousel;
+        var http = layui.http;
+        var jquery = layui.jquery;
+
+        // 获取轮播图 数据
+        http.request('config/list', 'get', {
+            page: 1,
+            limit: 5
+        }, function (res) {
+            if (res.data.list.length > 0) {
+                let swiperList = [];
+                res.data.list.forEach(element => {
+                    if(element.value != null
+            )
+                {
+                    swiperList.push({
+                        img: element.value
+                    });
+                }
+            })
+                ;
+
+                vue.swiperList = swiperList;
+
+                vue.$nextTick(() => {
+                    carousel.render({
+                    elem: '#test1',
+                    width: '100%',
+                    height: '450px',
+                    arrow: 'hover',
+                    anim: 'default',
+                    autoplay: 'true',
+                    interval: '3000',
+                    indicator: 'inside'
+                });
+
+            })
+
+                // vue.$nextTick(()=>{
+                //   window.xznSlide();
+                // });
+            }
+        });
+
+        http.request('zixunshi/list', 'get', {
+            page: 1,
+            limit: 8,
+        }, function (res) {
+            vue.zixunshiList = res.data.list;
+
+        });
+        http.request('gonggao/list', 'get', {
+            page: 1,
+            limit: 8,
+        }, function (res) {
+            vue.gonggaoList = res.data.list;
+
+        });
+
+
+
+    });
+
+    window.xznSlide = function () {
+        // jQuery(".banner").slide({mainCell:".bd ul",autoPlay:true,interTime:5000});
+        jQuery("#ifocus").slide({
+            titCell: "#ifocus_btn li",
+            mainCell: "#ifocus_piclist ul",
+            effect: "leftLoop",
+            delayTime: 200,
+            autoPlay: true,
+            triggerTime: 0
+        });
+        jQuery("#ifocus").slide({titCell: "#ifocus_btn li", mainCell: "#ifocus_tx ul", delayTime: 0, autoPlay: true});
+        jQuery(".product_list").slide({
+            mainCell: ".bd ul",
+            autoPage: true,
+            effect: "leftLoop",
+            autoPlay: true,
+            vis: 5,
+            trigger: "click",
+            interTime: 4000
+        });
+    };
+</script>
+<script src="../../xznstatic/js/index.js"></script>
+</body>
+</html>
